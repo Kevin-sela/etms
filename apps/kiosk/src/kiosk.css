@@ -52,8 +52,9 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(380px, 460px);
   gap: 20px;
-  padding: 20px;
+  padding: 20px 20px 48px;
   min-height: calc(100vh - 76px);
+  min-height: calc(100dvh - 76px);
 }
 .k-left {
   display: flex;
@@ -255,4 +256,10 @@ body {
   .k-due .amount {
     font-size: 44px;
   }
+}
+
+/* Same rule for the kiosk: panels keep their full height; the page scrolls instead of clipping. */
+.k-left > *,
+.k-pay > * {
+  flex-shrink: 0;
 }

@@ -2,7 +2,10 @@
 .a-shell {
   display: grid;
   grid-template-columns: 284px minmax(0, 1fr);
-  min-height: 100vh;
+  /* Dashboard layout: the shell is exactly one screen tall; the page area scrolls on its own. */
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
 }
 .a-shell--collapsed {
   grid-template-columns: 88px minmax(0, 1fr);
@@ -283,6 +286,11 @@
   flex: none;
 }
 .a-main {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
   padding: 32px 40px 96px;
   display: flex;
   flex-direction: column;
@@ -763,4 +771,26 @@
   .bar--pass {
     animation: none;
   }
+}
+
+/* Small screens: stack the sidebar above the page and let the whole document scroll. */
+@media (max-width: 900px) {
+  .a-shell {
+    height: auto;
+    overflow: visible;
+  }
+  .a-main {
+    height: auto;
+    overflow: visible;
+  }
+}
+
+/*
+ * Page sections must never shrink to fit the screen. In a fixed-height flex column, children with
+ * overflow:hidden (tables, cards) get min-height:0 and would be squashed and clipped instead of
+ * making the page scroll. This keeps every section at its full height so the page scrolls to the end.
+ */
+.a-main > *,
+.a-main > .fade-in > * {
+  flex-shrink: 0;
 }

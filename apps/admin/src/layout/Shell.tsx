@@ -59,6 +59,7 @@ function RouteContent() {
   const { pathname } = useLocation();
   const loading = useMockLatency(600, pathname);
   useEffect(() => {
+    document.getElementById('main')?.scrollTo({ top: 0 });
     window.scrollTo({ top: 0 });
   }, [pathname]);
   if (!loading)
