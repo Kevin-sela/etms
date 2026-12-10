@@ -72,7 +72,7 @@ export function Exceptions() {
         })}
       </div>
 
-      <div className="split" style={{ gridTemplateColumns: 'minmax(0,1fr) 540px' }}>
+      <div className="split" style={{ gridTemplateColumns: 'minmax(0,1fr) minmax(340px, 420px)' }}>
         <section className="card" aria-label="Cases" style={{ overflow: 'hidden' }}>
           {rows.length === 0 ? (
             <p className="empty">No cases in this list.</p>
