@@ -6,13 +6,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatMoney } from '@etms/shared';
-import { Dot, KpiCard, StatusPill, cx } from '@etms/web-ui';
+import { Dot, KpiCard, LiveFeed, StatusPill, cx, useToast } from '@etms/web-ui';
 import { PageHeader } from '../layout/Shell.tsx';
-import { alerts as initialAlerts, lanes, liveKpis } from '../mocks.ts';
+import { alerts as initialAlerts, laneCameras, lanes, liveKpis } from '../mocks.ts';
 
 export function LaneMonitor() {
   const [selectedId, setSelectedId] = useState('L4');
   const [alerts, setAlerts] = useState(initialAlerts);
+  const toast = useToast();
   const alertSequence = useRef(0);
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -138,6 +139,11 @@ export function LaneMonitor() {
             {selected.type}
             {selected.attendant ? ` · ${selected.attendant}` : ''}
           </p>
+          {selected.status === 'closed' ? (
+            <p className="callout callout--soft">Camera off – lane closed for maintenance.</p>
+          ) : (
+            <LiveFeed key={selected.id} cameras={laneCameras(selected.n).slice(0, 1)} variant="single" label={'Lane ' + selected.n + ' camera'} />
+          )}
           <dl className="kv" style={{ fontSize: 17 }}>
             <div>
               <dt>Gate</dt>
@@ -191,7 +197,16 @@ export function LaneMonitor() {
                 </strong>
                 <strong style={{ color: 'var(--n-900)' }}>{a.lane}</strong>
                 <span style={{ flex: 1, minWidth: 240 }}>{a.text}</span>
-                <button type="button" className="btn" onClick={() => setAlerts((xs) => xs.filter((x) => x.id !== a.id))}>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => {
+                    setAlerts((xs) => xs.filter((x) => x.id !== a.id));
+                    toast.show(`${a.lane} alert acknowledged.`, {
+                      action: { label: 'Undo', onClick: () => setAlerts((xs) => (xs.some((x) => x.id === a.id) ? xs : [a, ...xs])) }
+                    });
+                  }}
+                >
                   Acknowledge
                 </button>
               </li>

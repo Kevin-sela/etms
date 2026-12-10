@@ -72,3 +72,20 @@ pnpm lint
 ```
 
 Visual check: kiosk 1440 × 900 (`/`, `/lane`, `/lane/exception`, `/lane/override`); admin 1440 × 900 and 900 px wide; driver 390 × 844 (`expo start --web`, device toolbar).
+
+## 7. Feedback, loading and image patterns (v2.2)
+
+Grounded in NN/g's skeleton-screen guidance and common perceived-performance practice:
+
+| Pattern | Where | Code |
+|---|---|---|
+| Layout-shaped skeletons on every page load (≈ 600 ms mock latency, ≥ 300 ms when real so it never flashes) | admin shell | `Skeleton*`, `useMockLatency`, `LoadingRegion` (`feedback.tsx`); `RouteContent` in `Shell.tsx` |
+| Images fade in over a shimmer; `loading="lazy"` + `decoding="async"`; photos ≤ 1100 px | all photos | `media.tsx` (`markLoaded`) |
+| Camera views as fixed 16:9 tiles (never stretched banners): `stage`, `wall`, `single` | Overview, Lane detail, Lane monitor | `LiveFeed` |
+| Click-to-enlarge lightbox (Esc closes, click toggles zoom, focus returns) | evidence, cameras | `Lightbox`, `ZoomableImage`, `AnprSnapshot` |
+| Every action gives feedback: toast; **Undo** for reversible actions (acknowledge, close case); confirm dialog stays for safety-critical ones (tariffs, gate override) | admin | `ToastProvider`, `useToast` |
+| Busy buttons with specific copy ("Sending notice…"), other actions disabled meanwhile — no double submit | Exceptions | `useBusy`, `Spinner` |
+| Offline banner that keeps last data visible | admin, kiosk | `OfflineBanner` |
+| Plain-language error fallback per screen, resets on navigation | admin, kiosk | `ErrorBoundary` |
+| Scroll to top on navigation; press feedback (`scale(.98)`); all motion off under `prefers-reduced-motion` | everywhere | `Shell.tsx`, `styles.css` |
+| Animate only `transform`/`opacity` (e.g. LIVE pulse) so scrolling stays smooth | styles | `styles.css` |

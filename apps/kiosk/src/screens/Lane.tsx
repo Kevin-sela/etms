@@ -7,7 +7,7 @@
  */
 import { useState } from 'react';
 import { VEHICLE_CLASSES, changeDue, formatMoney, pesewas, toPesewas, type Pesewas, type VehicleClass } from '@etms/shared';
-import { AnprSnapshot, Keypad, Plate, StatusPill } from '@etms/web-ui';
+import { ZoomableImage, AnprSnapshot, Keypad, Plate, StatusPill } from '@etms/web-ui';
 import { HeaderChip, KioskHeader } from '../components/KioskHeader.tsx';
 import { ChangeClassDialog } from './ChangeClassDialog.tsx';
 import { ExceptionDialog } from './ExceptionDialog.tsx';
@@ -71,7 +71,7 @@ export function Lane({ initialDialog = null }: { initialDialog?: Dialog }) {
       <main className="k-main">
         <div className="k-left">
           <section className="card k-vehicle" aria-label="Current vehicle">
-            <AnprSnapshot plate={currentVehicle.plate ?? undefined} caption={`ANPR · ${currentVehicle.capturedAt}`} height={300} />
+            <AnprSnapshot src={currentVehicle.photo} plate={currentVehicle.plate ?? undefined} caption={`ANPR · ${currentVehicle.capturedAt}`} height={300} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
                 <Plate number={currentVehicle.plate ?? '—'} size={40} prefix />
@@ -107,21 +107,43 @@ export function Lane({ initialDialog = null }: { initialDialog?: Dialog }) {
                 <li
                   key={i}
                   className={v.plate ? undefined : 'unread'}
-                  style={{ border: `1px ${v.plate ? 'solid' : 'dashed'} var(--n-200)`, borderRadius: 14, padding: '14px 18px', display: 'grid', gap: 2 }}
+                  style={{
+                    border: `1px ${v.plate ? 'solid' : 'dashed'} var(--n-200)`,
+                    borderRadius: 14,
+                    padding: '12px 14px',
+                    display: 'flex',
+                    gap: 14,
+                    alignItems: 'center'
+                  }}
                 >
-                  <span className="plate-text" style={v.plate ? undefined : { color: 'var(--n-500)' }}>
-                    {v.plate ?? 'Unread plate'}
-                  </span>
-                  <span className="muted">
-                    {v.plate ? `Class ${v.vehicleClass?.slice(-1)}` : 'Class ?'} · {v.plate ? (v.tag === 'RFID' ? 'RFID' : 'no tag') : 'approaching'}
-                    {v.vehicleClass && ` · ${formatMoney(fares[v.vehicleClass])}`}
-                  </span>
-                  {v.note && (
-                    <span style={{ fontWeight: 600 }} className={v.note.tone === 'muted' ? 'muted' : `text-${v.note.tone}`}>
-                      {v.note.tone === 'warning' ? '! ' : v.note.tone === 'info' ? 'i ' : ''}
-                      {v.note.text}
-                    </span>
+                  {v.photo && (
+                    <div style={{ width: 84, flex: 'none' }}>
+                      <ZoomableImage
+                        height={72}
+                        className="k-thumb"
+                        shot={{
+                          src: v.photo,
+                          alt: v.plate ? `Approaching vehicle ${v.plate}` : 'Approaching vehicle, plate not read yet',
+                          caption: `Up next · ${v.plate ?? 'unread plate'} · ${v.capturedAt}`
+                        }}
+                      />
+                    </div>
                   )}
+                  <div style={{ display: 'grid', gap: 2, minWidth: 0 }}>
+                    <span className="plate-text" style={v.plate ? undefined : { color: 'var(--n-500)' }}>
+                      {v.plate ?? 'Unread plate'}
+                    </span>
+                    <span className="muted">
+                      {v.plate ? `Class ${v.vehicleClass?.slice(-1)}` : 'Class ?'} · {v.plate ? (v.tag === 'RFID' ? 'RFID' : 'no tag') : 'approaching'}
+                      {v.vehicleClass && ` · ${formatMoney(fares[v.vehicleClass])}`}
+                    </span>
+                    {v.note && (
+                      <span style={{ fontWeight: 600 }} className={v.note.tone === 'muted' ? 'muted' : `text-${v.note.tone}`}>
+                        {v.note.tone === 'warning' ? '! ' : v.note.tone === 'info' ? 'i ' : ''}
+                        {v.note.text}
+                      </span>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>

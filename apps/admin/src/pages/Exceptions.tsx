@@ -5,9 +5,10 @@
  * TODO(api): GET /exceptions?status= · GET /exceptions/:id · POST /exceptions/:id/refer ·
  *            "Send payment notice" + "Close as resolved" need endpoints (propose in BACKEND.md).
  */
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { formatMoney } from '@etms/shared';
-import { AnprSnapshot, InfoIcon, StatusPill, type Status } from '@etms/web-ui';
+import { AnprSnapshot, InfoIcon, Spinner, StatusPill, useBusy, useToast, type Status } from '@etms/web-ui';
 import { PageHeader } from '../layout/Shell.tsx';
 import { exceptions, type CaseStatus } from '../mocks.ts';
 
@@ -29,8 +30,14 @@ const STATUS_VIEW: Record<CaseStatus, { status: Status; word: string }> = {
 export function Exceptions() {
   const [params, setParams] = useSearchParams();
   const filter = (params.get('status') ?? 'OPEN') as CaseStatus | 'ALL';
-  const rows = filter === 'ALL' ? exceptions : exceptions.filter((e) => e.status === filter);
-  const selected = exceptions.find((e) => e.id === params.get('case')) ?? rows[0];
+  // Status changes made on this screen (mock). TODO(api): refetch the case after each action instead.
+  const [overrides, setOverrides] = useState<Record<string, CaseStatus>>({});
+  const cases = exceptions.map((e) => ({ ...e, status: overrides[e.id] ?? e.status }));
+  const rows = filter === 'ALL' ? cases : cases.filter((e) => e.status === filter);
+  const selected = cases.find((e) => e.id === params.get('case')) ?? rows[0];
+  const toast = useToast();
+  const { busy, run } = useBusy();
+  const setStatus = (id: string, status: CaseStatus) => setOverrides((o) => ({ ...o, [id]: status }));
 
   const set = (next: Record<string, string>) => setParams({ status: filter, ...(selected ? { case: selected.id } : {}), ...next });
 
@@ -40,8 +47,15 @@ export function Exceptions() {
         crumb={<span>Operations · UC-12 / UC-13</span>}
         title="Exceptions and violations"
         actions={
-          <button type="button" className="btn">
-            Export for enforcement
+          <button
+            type="button"
+            className="btn"
+            aria-busy={busy === 'export'}
+            disabled={busy === 'export'}
+            onClick={() => run('export', () => toast.show('Enforcement case file is ready: 1 referred case, signed link valid 7 days.', { tone: 'info' }))}
+          >
+            {busy === 'export' && <Spinner />}
+            {busy === 'export' ? 'Preparing case file…' : 'Export for enforcement'}
           </button>
         }
       />
@@ -107,6 +121,8 @@ export function Exceptions() {
         {selected && (
           <section className="card" aria-labelledby="case-title" style={{ overflow: 'hidden' }}>
             <AnprSnapshot
+              key={selected.id}
+              src={selected.photo}
               plate={selected.plate ?? undefined}
               height={240}
               highlight={selected.plate ? 'ok' : 'warning'}
@@ -149,14 +165,47 @@ export function Exceptions() {
                 <InfoIcon size={20} style={{ flex: 'none' }} />
                 Grace period ends {selected.graceEnds}. Unpaid cases are referred to the Enforcement Agency (A8) automatically.
               </p>
-              <button type="button" className="btn btn--primary btn--lg btn--block" disabled={selected.status !== 'OPEN'}>
-                Send payment notice
+              <button
+                type="button"
+                className="btn btn--primary btn--lg btn--block"
+                disabled={selected.status !== 'OPEN' || busy !== null}
+                aria-busy={busy === 'notice'}
+                onClick={() =>
+                  run('notice', () => {
+                    setStatus(selected.id, 'NOTICE_SENT');
+                    toast.show(`Payment notice sent for ${selected.id}. The driver has until ${selected.graceEnds}.`);
+                  })
+                }
+              >
+                {busy === 'notice' && <Spinner />}
+                {busy === 'notice' ? 'Sending notice…' : 'Send payment notice'}
               </button>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                <button type="button" className="btn btn--lg" disabled={selected.status === 'REFERRED' || selected.status === 'RESOLVED'}>
-                  Refer to enforcement
+                <button
+                  type="button"
+                  className="btn btn--lg"
+                  disabled={selected.status === 'REFERRED' || selected.status === 'RESOLVED' || busy !== null}
+                  aria-busy={busy === 'refer'}
+                  onClick={() =>
+                    run('refer', () => {
+                      setStatus(selected.id, 'REFERRED');
+                      toast.show(`${selected.id} referred to the Enforcement Agency (A8).`, { tone: 'warning' });
+                    })
+                  }
+                >
+                  {busy === 'refer' ? 'Referring…' : 'Refer to enforcement'}
                 </button>
-                <button type="button" className="btn btn--lg" disabled={selected.status === 'RESOLVED'}>
+                <button
+                  type="button"
+                  className="btn btn--lg"
+                  disabled={selected.status === 'RESOLVED' || busy !== null}
+                  onClick={() => {
+                    const id = selected.id;
+                    const previous = selected.status;
+                    setStatus(id, 'RESOLVED');
+                    toast.show(`${id} closed as resolved.`, { action: { label: 'Undo', onClick: () => setStatus(id, previous) } });
+                  }}
+                >
                   Close as resolved
                 </button>
               </div>

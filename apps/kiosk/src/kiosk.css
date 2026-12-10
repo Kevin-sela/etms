@@ -225,3 +225,34 @@ body {
     grid-template-columns: 1fr;
   }
 }
+.k-thumb {
+  border-radius: 10px;
+}
+.k-thumb .zoomable__hint {
+  display: none;
+}
+
+/* Short kiosk screens: shrink keypad and padding so the whole payment panel fits without scrolling. */
+@media (max-height: 820px) {
+  .k-main {
+    gap: 14px;
+    padding: 14px;
+  }
+  .k-pay {
+    padding: 16px 18px;
+    gap: 10px;
+  }
+  .k-pay .keypad button {
+    min-height: 50px;
+    font-size: 22px;
+  }
+  .k-amount {
+    min-height: 60px;
+  }
+  .k-amount output {
+    font-size: 28px;
+  }
+  .k-due .amount {
+    font-size: 44px;
+  }
+}

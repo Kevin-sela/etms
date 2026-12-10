@@ -133,12 +133,15 @@ export interface ExceptionCase {
   time: string;
   account: string;
   graceEnds: string;
+  /** Evidence still. Placeholder photo until the API returns a signed imageRef URL. */
+  photo: string;
 }
 
 /** A-09 — GET /exceptions?status= · GET /exceptions/:id */
 export const exceptions: ExceptionCase[] = [
   {
     id: 'EX-2026-00931',
+    photo: '/images/suv-black-street.jpg',
     plate: 'GW 1182-21',
     reason: 'Insufficient balance',
     due: 300,
@@ -151,6 +154,7 @@ export const exceptions: ExceptionCase[] = [
   },
   {
     id: 'EX-2026-00930',
+    photo: '/images/white-car-back.jpg',
     plate: null,
     reason: 'Plate unreadable (glare)',
     due: 500,
@@ -163,6 +167,7 @@ export const exceptions: ExceptionCase[] = [
   },
   {
     id: 'EX-2026-00927',
+    photo: '/images/bus-roadside.jpg',
     plate: 'AS 5520-18',
     reason: 'Unregistered vehicle',
     due: 1000,
@@ -175,6 +180,7 @@ export const exceptions: ExceptionCase[] = [
   },
   {
     id: 'EX-2026-00911',
+    photo: '/images/car-rear.jpg',
     plate: 'GE 4410-20',
     reason: 'Card declined',
     due: 600,
@@ -187,6 +193,7 @@ export const exceptions: ExceptionCase[] = [
   },
   {
     id: 'EX-2026-00874',
+    photo: '/images/pickup-white.jpg',
     plate: 'WR 2291-19',
     reason: 'Unregistered vehicle',
     due: 1300,
@@ -199,6 +206,7 @@ export const exceptions: ExceptionCase[] = [
   },
   {
     id: 'EX-2026-00902',
+    photo: '/images/truck-highway.jpg',
     plate: 'GR 7734-21',
     reason: 'Tag could not be read',
     due: 300,
@@ -363,3 +371,52 @@ export const auditEvents: Array<{
     source: 'Lane 4 kiosk'
   }
 ];
+
+/** Camera feeds — placeholders until the API serves stream / snapshot URLs (TODO(api): GET /lanes/:laneId/cameras). */
+export const plazaCameras = [
+  {
+    name: 'Plaza overview',
+    src: '/images/aerial-toll-gate.jpg',
+    alt: 'Aerial view of the motorway and toll plaza',
+    caption: 'Plaza overview camera',
+    position: '50% 60%'
+  },
+  {
+    name: 'South approach',
+    src: '/images/toll-plaza-dusk.jpg',
+    alt: 'Toll booths on the south approach at dusk with traffic light trails',
+    caption: 'South approach camera',
+    position: '45% 50%'
+  },
+  {
+    name: 'Gantry · north',
+    src: '/images/traffic-camera.jpg',
+    alt: 'Camera gantry on a pole above the northbound approach',
+    caption: 'North gantry camera',
+    position: '50% 45%'
+  }
+];
+
+const ANPR_STILLS = ['suv-black-street', 'car-rear', 'white-car-back', 'van-road', 'bus-roadside', 'pickup-white', 'truck-highway', 'car-rear'];
+
+/** Cameras for one lane. The ANPR still differs per lane (placeholder photos; TODO(api): GET /lanes/:laneId/cameras). */
+export function laneCameras(n: number) {
+  const still = ANPR_STILLS[(n - 1) % ANPR_STILLS.length] ?? 'car-rear';
+  return [
+    { name: `Lane ${n} · ANPR`, src: `/images/${still}.jpg`, alt: `Lane ${n} number-plate camera showing the last vehicle`, caption: `Lane ${n} ANPR camera` },
+    {
+      name: 'Gantry',
+      src: '/images/traffic-camera.jpg',
+      alt: 'Camera gantry above the lane approach',
+      caption: `Lane ${n} gantry camera`,
+      position: '50% 45%'
+    },
+    {
+      name: 'Approach',
+      src: '/images/toll-plaza-dusk.jpg',
+      alt: 'Toll booths and approach lanes at dusk',
+      caption: 'Plaza approach camera',
+      position: '45% 50%'
+    }
+  ];
+}

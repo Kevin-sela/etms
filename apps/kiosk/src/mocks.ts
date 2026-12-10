@@ -38,15 +38,48 @@ export interface LaneVehicle {
   capturedAt: string;
   tag: 'RFID' | 'NO_TAG';
   note?: { tone: 'warning' | 'info' | 'muted'; text: string };
+  /** Pre-read camera still (placeholder photo until the lane controller sends imageRef). */
+  photo?: string;
 }
 
 /** Current vehicle + "Up next" — pushed by the lane controller via the toll engine. */
-export const currentVehicle: LaneVehicle = { plate: 'GT 7731-19', confidence: 99, vehicleClass: 'CLASS_2', capturedAt: '10:41:07', tag: 'NO_TAG' };
+export const currentVehicle: LaneVehicle = {
+  plate: 'GT 7731-19',
+  confidence: 99,
+  vehicleClass: 'CLASS_2',
+  capturedAt: '10:41:07',
+  tag: 'NO_TAG',
+  photo: '/images/van-road.jpg'
+};
 
 export const upNext: LaneVehicle[] = [
-  { plate: 'GW 1182-21', confidence: 97, vehicleClass: 'CLASS_1', capturedAt: '10:41:20', tag: 'RFID', note: { tone: 'warning', text: 'Low balance' } },
-  { plate: 'AS 5520-18', confidence: 96, vehicleClass: 'CLASS_3', capturedAt: '10:41:31', tag: 'NO_TAG', note: { tone: 'muted', text: 'Cash expected' } },
-  { plate: null, confidence: null, vehicleClass: null, capturedAt: '10:41:40', tag: 'NO_TAG', note: { tone: 'info', text: 'Will ask on arrival' } }
+  {
+    plate: 'GW 1182-21',
+    confidence: 97,
+    vehicleClass: 'CLASS_1',
+    capturedAt: '10:41:20',
+    tag: 'RFID',
+    note: { tone: 'warning', text: 'Low balance' },
+    photo: '/images/suv-black-street.jpg'
+  },
+  {
+    plate: 'AS 5520-18',
+    confidence: 96,
+    vehicleClass: 'CLASS_3',
+    capturedAt: '10:41:31',
+    tag: 'NO_TAG',
+    note: { tone: 'muted', text: 'Cash expected' },
+    photo: '/images/bus-roadside.jpg'
+  },
+  {
+    plate: null,
+    confidence: null,
+    vehicleClass: null,
+    capturedAt: '10:41:40',
+    tag: 'NO_TAG',
+    note: { tone: 'info', text: 'Will ask on arrival' },
+    photo: '/images/truck-highway.jpg'
+  }
 ];
 
 export const lastTransaction = { plate: 'GR 1290-20', vehicleClass: 'Class 1', amount: 300, method: 'Card', time: '10:39' };

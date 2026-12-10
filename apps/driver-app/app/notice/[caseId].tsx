@@ -49,7 +49,7 @@ export default function PayNotice() {
         <View style={[surface, { overflow: 'hidden' }]}>
           <View style={{ height: 190, backgroundColor: c.ink }}>
             <Image
-              source={require('../../assets/images/car-rear.jpg')}
+              source={require('../../assets/images/suv-black-street.jpg')}
               resizeMode="cover"
               style={{ width: '100%', height: '100%', opacity: 0.85 }}
               accessibilityLabel={`Lane camera snapshot of the vehicle with plate ${notice.plate}`}

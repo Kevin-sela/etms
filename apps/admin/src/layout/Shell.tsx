@@ -1,6 +1,17 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, Outlet, useNavigate } from 'react-router-dom';
-import { Dialog, SearchIcon } from '@etms/web-ui';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import {
+  Dialog,
+  ErrorBoundary,
+  LoadingRegion,
+  OfflineBanner,
+  SearchIcon,
+  Skeleton,
+  SkeletonCard,
+  SkeletonKpi,
+  SkeletonTable,
+  useMockLatency
+} from '@etms/web-ui';
 import { Sidebar } from './Sidebar.tsx';
 import { exceptions, lanes } from '../mocks.ts';
 
@@ -8,6 +19,7 @@ import { exceptions, lanes } from '../mocks.ts';
 export function Shell() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const location = useLocation();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -22,10 +34,67 @@ export function Shell() {
     <div className={`a-shell${sidebarCollapsed ? ' a-shell--collapsed' : ''}`}>
       <Sidebar onSearch={() => setSearchOpen(true)} collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((value) => !value)} />
       <main className="a-main" id="main">
-        <Outlet />
+        <OfflineBanner lastUpdated="10:44" />
+        <ErrorBoundary resetKey={location.pathname}>
+          <RouteContent />
+        </ErrorBoundary>
       </main>
       {searchOpen && <SearchPalette onClose={() => setSearchOpen(false)} />}
     </div>
+  );
+}
+
+type SkeletonKind = 'dashboard' | 'table' | 'split';
+function skeletonFor(path: string): SkeletonKind {
+  if (path === '/' || path.startsWith('/lanes') || path.startsWith('/reports')) return 'dashboard';
+  if (path.startsWith('/exceptions') || path === '/accounts') return 'split';
+  return 'table';
+}
+
+/**
+ * Page content with a layout-shaped skeleton on each navigation (mock latency ≈ 600 ms; TODO(api):
+ * drive this from the page's query loading state). Also scrolls to the top on route change.
+ */
+function RouteContent() {
+  const { pathname } = useLocation();
+  const loading = useMockLatency(600, pathname);
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [pathname]);
+  if (!loading)
+    return (
+      <div className="fade-in" style={{ display: 'contents' }}>
+        <Outlet />
+      </div>
+    );
+  const kind = skeletonFor(pathname);
+  return (
+    <LoadingRegion label="Loading page">
+      <div style={{ display: 'grid', gap: 10 }}>
+        <Skeleton w={220} h={14} />
+        <Skeleton w={340} h={36} r={10} />
+      </div>
+      {kind !== 'table' && (
+        <div className="grid-kpi">
+          {[0, 1, 2, 3].map((i) => (
+            <SkeletonKpi key={i} />
+          ))}
+        </div>
+      )}
+      {kind === 'dashboard' && (
+        <div className="split split--wide">
+          <SkeletonCard lines={6} height={320} />
+          <SkeletonCard lines={5} media height={320} />
+        </div>
+      )}
+      {kind === 'split' && (
+        <div className="split">
+          <SkeletonTable rows={6} cols={5} />
+          <SkeletonCard lines={6} media />
+        </div>
+      )}
+      {kind === 'table' && <SkeletonTable rows={8} cols={5} />}
+    </LoadingRegion>
   );
 }
 

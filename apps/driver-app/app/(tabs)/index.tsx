@@ -4,13 +4,13 @@
  * TODO(api): GET /me/account · GET /me/crossings?cursor= (first 3).
  */
 import { router } from 'expo-router';
-import { ScrollView, Text, View } from 'react-native';
+import { Image, ImageBackground, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { formatMoney } from '@etms/shared';
-import { account, activity, vehicles } from '../../src/mocks';
+import { account, activity, plazaStatus, vehicles } from '../../src/mocks';
 import { ActivityRow } from '../../src/ui/ActivityRow';
 import { Button, Card, Icon, Plate, s, StatusText, T } from '../../src/ui/components';
-import { c } from '../../src/ui/theme';
+import { c, surface } from '../../src/ui/theme';
 
 export default function Home() {
   const low = account.balance < account.lowBalanceThreshold;
@@ -25,8 +25,11 @@ export default function Home() {
           <Icon name="bell" size={24} color={c[700]} />
         </View>
 
-        <View
-          style={{ backgroundColor: c.ink, borderRadius: 22, padding: 22, gap: 6 }}
+        <ImageBackground
+          source={require('../../assets/images/highway-night.jpg')}
+          resizeMode="cover"
+          style={{ backgroundColor: c.ink, borderRadius: 22, padding: 22, gap: 6, overflow: 'hidden' }}
+          imageStyle={{ opacity: 0.45 }}
           accessible
           accessibilityLabel={`Balance ${formatMoney(account.balance)}`}
         >
@@ -38,7 +41,7 @@ export default function Home() {
             {account.number} · updated 07:55
           </T>
           <Button label="Top up" icon="plus" onPress={() => router.push('/top-up')} style={{ marginTop: 14 }} />
-        </View>
+        </ImageBackground>
 
         {low && (
           <View
@@ -66,6 +69,23 @@ export default function Home() {
             <StatusText tone="ok">Active</StatusText>
           </Card>
         )}
+
+        <View style={[surface, { overflow: 'hidden' }]} accessible accessibilityLabel={`${plazaStatus.name}: ${plazaStatus.summary}`}>
+          <Image source={require('../../assets/images/aerial-toll-gate.jpg')} resizeMode="cover" style={{ width: '100%', height: 130 }} />
+          <View style={{ padding: 16, gap: 4 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+              <T bold size={17} color={c[900]}>
+                {plazaStatus.name}
+              </T>
+              <StatusText tone="ok" size={14}>
+                Open
+              </StatusText>
+            </View>
+            <T muted size={14}>
+              {plazaStatus.summary}
+            </T>
+          </View>
+        </View>
 
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
           <Text accessibilityRole="header" style={{ fontSize: 20, fontWeight: '700', color: c[900] }}>

@@ -6,9 +6,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { formatMoney } from '@etms/shared';
-import { ChevronRightIcon, Dot, PhoneIcon, ResolvedIcon, StatusPill, StatusText, WrenchIcon, cx } from '@etms/web-ui';
+import { LiveFeed, ChevronRightIcon, Dot, PhoneIcon, ResolvedIcon, StatusPill, StatusText, WrenchIcon, cx } from '@etms/web-ui';
 import { PageHeader } from '../layout/Shell.tsx';
-import { lanes } from '../mocks.ts';
+import { laneCameras, lanes } from '../mocks.ts';
 
 export function LaneDetail() {
   const { laneId = 'L4' } = useParams();
@@ -91,22 +91,33 @@ export function LaneDetail() {
       </div>
 
       <div className="split split--wide">
-        <section className="card card--pad" aria-labelledby="tl-title">
-          <h2 id="tl-title" className="card-title" style={{ marginBottom: 20 }}>
-            Event timeline
-          </h2>
-          <ol className="timeline">
-            {detail.timeline.map((e) => (
-              <li key={e.time}>
-                <Dot status={e.tone} />
-                <div>
-                  <span className="muted num">{e.time}</span>
-                  <p style={{ color: 'var(--n-900)', fontSize: 17 }}>{e.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <div style={{ display: 'grid', gap: 28, minWidth: 0 }}>
+          <section className="card card--pad" aria-labelledby="lane-cam-title" style={{ display: 'grid', gap: 14 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>
+              <h2 id="lane-cam-title" className="card-title">
+                Lane {lane.n} cameras
+              </h2>
+              <span className="muted">Pick a camera · click to enlarge</span>
+            </div>
+            <LiveFeed cameras={laneCameras(lane.n)} variant="stage" label={'Lane ' + lane.n + ' cameras'} />
+          </section>
+          <section className="card card--pad" aria-labelledby="tl-title">
+            <h2 id="tl-title" className="card-title" style={{ marginBottom: 20 }}>
+              Event timeline
+            </h2>
+            <ol className="timeline">
+              {detail.timeline.map((e) => (
+                <li key={e.time}>
+                  <Dot status={e.tone} />
+                  <div>
+                    <span className="muted num">{e.time}</span>
+                    <p style={{ color: 'var(--n-900)', fontSize: 17 }}>{e.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
 
         <section className="card" aria-labelledby="tx-title" style={{ padding: '24px 24px 8px' }}>
           <h2 id="tx-title" className="card-title" style={{ marginBottom: 12 }}>
@@ -127,7 +138,7 @@ export function LaneDetail() {
                 </tr>
               </thead>
               <tbody>
-            {detail.transactions.map((t) => (
+                {detail.transactions.map((t) => (
                   <tr key={t.time + t.plate}>
                     <td className="num">{t.time}</td>
                     <td>
@@ -167,8 +178,7 @@ const MOCK_METHODS = ['RFID', 'Cash', 'Card', 'MoMo'];
 function makeLiveLaneDetail(lane: (typeof lanes)[number], tick: number) {
   const queue = Math.max(0, lane.queue + ((tick + lane.n) % 3) - 1);
   const now = Date.now();
-  const eventTime = (secondsAgo: number) =>
-    new Date(now - secondsAgo * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const eventTime = (secondsAgo: number) => new Date(now - secondsAgo * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   const start = (lane.n * 3 + tick) % MOCK_PLATES.length;
   const transactions = Array.from({ length: 5 }, (_, index) => {
     const cls = ((lane.n + tick + index) % MOCK_TARIFFS.length) + 1;
@@ -188,26 +198,30 @@ function makeLiveLaneDetail(lane: (typeof lanes)[number], tick: number) {
       { name: 'Gate actuator', status: lane.status, word: lane.gate, detail: `Last signal ${eventTime(2)}` },
       {
         name: 'RFID reader',
-        status: lane.status === 'closed' ? 'closed' as const : 'ok' as const,
+        status: lane.status === 'closed' ? ('closed' as const) : ('ok' as const),
         word: lane.status === 'closed' ? 'Offline' : 'OK',
         detail: lane.status === 'closed' ? 'Lane closed for maintenance' : `Last read ${eventTime(1)}`
       },
       {
         name: 'ANPR camera',
-        status: lane.status === 'closed' ? 'closed' as const : anprOffline ? 'warning' as const : 'ok' as const,
+        status: lane.status === 'closed' ? ('closed' as const) : anprOffline ? ('warning' as const) : ('ok' as const),
         word: lane.status === 'closed' ? 'Offline' : anprOffline ? 'OFFLINE' : 'OK',
-        detail: anprOffline ? 'Camera connection lost; RFID remains active' : lane.status === 'closed' ? 'Unavailable while lane is closed' : 'Read rate 98.6% today'
+        detail: anprOffline
+          ? 'Camera connection lost; RFID remains active'
+          : lane.status === 'closed'
+            ? 'Unavailable while lane is closed'
+            : 'Read rate 98.6% today'
       },
       {
         name: 'Queue',
-        status: queue >= 4 ? 'warning' as const : 'ok' as const,
+        status: queue >= 4 ? ('warning' as const) : ('ok' as const),
         word: `${queue} vehicle${queue === 1 ? '' : 's'}`,
         detail: queue ? `Live queue estimate · avg wait ${queue} min` : 'No vehicles waiting'
       }
     ],
     timeline: [
       { time: eventTime(0), tone: lane.status, text: `Lane ${lane.n}: ${lane.gate}` },
-      { time: eventTime(5), tone: anprOffline ? 'warning' as const : 'ok' as const, text: `Sensors: ${lane.sensors}` },
+      { time: eventTime(5), tone: anprOffline ? ('warning' as const) : ('ok' as const), text: `Sensors: ${lane.sensors}` },
       {
         time: eventTime(12),
         tone: 'brand' as const,
@@ -215,7 +229,7 @@ function makeLiveLaneDetail(lane: (typeof lanes)[number], tick: number) {
       },
       {
         time: eventTime(20),
-        tone: queue >= 4 ? 'warning' as const : 'ok' as const,
+        tone: queue >= 4 ? ('warning' as const) : ('ok' as const),
         text: `${queue} vehicle${queue === 1 ? '' : 's'} currently in queue`
       }
     ],

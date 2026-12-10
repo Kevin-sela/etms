@@ -5,7 +5,7 @@
  */
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { VEHICLE_CLASSES, formatMoney, maskPhone } from '@etms/shared';
 import { account, vehicles } from '../../src/mocks';
@@ -45,9 +45,10 @@ export default function Account() {
           <Button variant="link" label="+ Add vehicle" onPress={() => router.push('/sign-up/vehicle')} />
         </View>
         {vehicles.map((v) => (
-          <View key={v.plate} style={[surface, { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16 }]}>
-            <Plate number={v.plate} />
-            <View style={{ flex: 1 }}>
+          <View key={v.plate} style={[surface, { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14 }]}>
+            <Image source={v.photo} resizeMode="cover" style={{ width: 64, height: 64, borderRadius: 12 }} accessibilityLabel={v.model} />
+            <View style={{ flex: 1, gap: 4 }}>
+              <Plate number={v.plate} size={15} />
               <T bold color={c[900]}>
                 {v.model} · {VEHICLE_CLASSES[v.cls].split(' – ')[0]}
               </T>

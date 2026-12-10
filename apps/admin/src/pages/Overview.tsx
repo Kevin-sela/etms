@@ -5,7 +5,8 @@
  */
 import { Link } from 'react-router-dom';
 import { formatMoney } from '@etms/shared';
-import { ChevronRightIcon, KpiCard, PhotoBackdrop, StatusPill } from '@etms/web-ui';
+import { ChevronRightIcon, KpiCard, LiveFeed, PhotoBackdrop, StatusPill } from '@etms/web-ui';
+import { plazaCameras } from '../mocks.ts';
 import { PageHeader } from '../layout/Shell.tsx';
 import { exceptions, lanes, liveKpis, me } from '../mocks.ts';
 
@@ -34,7 +35,7 @@ export function Overview() {
         <KpiCard label="p95 tag → gate" value={liveKpis.p95.value} delta={liveKpis.p95.delta} deltaTone="muted" spark={liveKpis.p95.spark} sparkTone="muted" />
       </div>
       <section className="a-overview-hero" aria-label="Accra–Tema Plaza">
-        <PhotoBackdrop src="/images/toll-plaza-dusk.jpg" alt="Toll plaza at dusk with traffic moving through the lanes" position="45% 52%" />
+        <PhotoBackdrop src="/images/aerial-toll-gate.jpg" alt="Aerial view of a multi-lane motorway approaching a toll plaza" position="50% 60%" />
         <div className="a-overview-hero__content">
           <div>
             <span className="a-overview-hero__eyebrow">Accra–Tema Plaza · Northbound</span>
@@ -93,6 +94,15 @@ export function Overview() {
           </Link>
         </section>
       </div>
+      <section className="card card--pad" aria-labelledby="cam-title" style={{ display: 'grid', gap: 16 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
+          <h2 id="cam-title" className="card-title">
+            Plaza cameras
+          </h2>
+          <span className="muted">Click a camera to enlarge</span>
+        </div>
+        <LiveFeed cameras={plazaCameras} variant="wall" label="Plaza cameras" />
+      </section>
     </>
   );
 }

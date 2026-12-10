@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@etms/web-ui/styles.css';
 import './admin.css';
+import { ToastProvider } from '@etms/web-ui';
 import { App } from './App.tsx';
 
 const root = document.getElementById('root');
@@ -9,6 +10,8 @@ if (!root) throw new Error('Missing #root element');
 
 createRoot(root).render(
   <StrictMode>
-    <App />
+    <ToastProvider>
+      <App />
+    </ToastProvider>
   </StrictMode>
 );

@@ -22,11 +22,20 @@ export interface Vehicle {
   cls: VehicleClass;
   tag: string | null;
   active: boolean;
+  /** Placeholder photo (the driver can add their own later). */
+  photo: number;
 }
 /** GET /me/account (vehicles) */
 export const vehicles: Vehicle[] = [
-  { plate: 'GR 4521-22', model: 'Toyota Corolla', cls: 'CLASS_1', tag: '0042 7781 5531', active: true },
-  { plate: 'GT 3108-24', model: 'Nissan Urvan', cls: 'CLASS_2', tag: null, active: false }
+  {
+    plate: 'GR 4521-22',
+    model: 'Toyota Corolla',
+    cls: 'CLASS_1',
+    tag: '0042 7781 5531',
+    active: true,
+    photo: require('../assets/images/white-car-back.jpg') as number
+  },
+  { plate: 'GT 3108-24', model: 'Nissan Urvan', cls: 'CLASS_2', tag: null, active: false, photo: require('../assets/images/van-road.jpg') as number }
 ];
 
 export type ActivityKind = 'TOLL' | 'TOPUP' | 'DISPUTE';
@@ -85,4 +94,10 @@ export const notice = {
   fee: 'GH₵ 0.00 if paid by 21 Nov',
   due: 300,
   payBy: '21 Nov 2026'
+};
+
+/** Plaza on the driver's usual route. TODO(api): public plaza status endpoint (propose in BACKEND.md). */
+export const plazaStatus = {
+  name: 'Accra–Tema Plaza',
+  summary: '7 of 8 lanes open · Lane 8 closed for maintenance · tolls from GH₵ 3.00'
 };

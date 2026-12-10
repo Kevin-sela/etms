@@ -51,7 +51,7 @@ export function ExceptionDialog({ onClose }: { onClose: () => void }) {
       description={`${ex.plate} · Lane 4 · ${ex.time}. The gate will open either way.`}
       onClose={onClose}
     >
-      <AnprSnapshot plate={ex.plate} caption={`Evidence · ${ex.time}`} height={180} />
+      <AnprSnapshot src="/images/suv-black-street.jpg" plate={ex.plate} caption={`Evidence · ${ex.time}`} height={200} />
       <dl className="kv">
         <div>
           <dt>Plate · class</dt>
