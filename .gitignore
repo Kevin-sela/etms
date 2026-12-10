@@ -1,0 +1,15 @@
+node_modules/
+.pnpm-store/
+.pnpm-temp/
+dist/
+build/
+coverage/
+.turbo/
+.expo/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+services/api/prisma/dev.db
+dist-web/

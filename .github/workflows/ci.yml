@@ -1,0 +1,29 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: etms, POSTGRES_PASSWORD: etms, POSTGRES_DB: etms }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U etms" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://etms:etms@localhost:5432/etms?schema=public
+      JWT_SECRET: ci-only-secret-not-used-elsewhere
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: pnpm }
+      - run: pnpm install --frozen-lockfile=false
+      - run: pnpm --filter @etms/api prisma:generate
+      - run: pnpm --filter @etms/api exec prisma migrate deploy || pnpm --filter @etms/api exec prisma db push
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm audit --audit-level high || true

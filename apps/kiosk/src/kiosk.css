@@ -1,0 +1,227 @@
+/* Kiosk-only layout. Tokens come from @etms/web-ui/styles.css. Targets ≥ 56 px (gloves). */
+body {
+  background: var(--canvas);
+}
+.k-header {
+  min-height: 76px;
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  flex-wrap: wrap;
+}
+.k-header h1 {
+  color: #fff;
+  font-size: 26px;
+  margin-right: 12px;
+}
+.k-header h1 span {
+  color: var(--n-400);
+}
+.k-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  background: var(--ink-raised);
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+}
+.k-chip--warning {
+  background: #3a2a12;
+  color: var(--warn-border);
+}
+.k-chip--fault {
+  background: #3d1a1a;
+  color: var(--fault-border);
+}
+.k-header__right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--n-200);
+  font-size: 16px;
+}
+.k-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 460px);
+  gap: 20px;
+  padding: 20px;
+  min-height: calc(100vh - 76px);
+}
+.k-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.k-vehicle {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.1fr);
+  gap: 24px;
+  padding: 20px;
+}
+.k-due {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px;
+  border-radius: 16px;
+  background: var(--b-50);
+}
+.k-due .amount {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 600;
+  color: var(--n-900);
+  line-height: 1;
+}
+.k-next {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.k-next > div {
+  border: 1px solid var(--n-200);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: grid;
+  gap: 2px;
+}
+.k-next > div.unread {
+  border-style: dashed;
+}
+.k-next .plate-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: var(--n-900);
+}
+.k-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.k-footer .last {
+  margin-right: auto;
+  color: var(--n-500);
+}
+.k-footer .btn {
+  min-height: 56px;
+  font-size: 17px;
+}
+.k-pay {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.k-amount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 72px;
+  padding: 0 20px;
+  border: 2px solid var(--b-500);
+  border-radius: 14px;
+  background: var(--n-0);
+}
+.k-amount output {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--n-900);
+}
+.k-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.k-grid3 .btn {
+  min-height: 56px;
+}
+.preset[aria-pressed='true'] {
+  background: var(--b-500);
+  border-color: var(--b-500);
+  color: #fff;
+}
+.preset {
+  color: var(--b-600);
+  border-color: var(--n-200);
+}
+.k-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: var(--ok-tint);
+  color: var(--ok-text);
+  border: 1px solid var(--ok-border);
+  border-radius: 14px;
+  padding: 14px 22px;
+  font-weight: 600;
+  font-size: 17px;
+  box-shadow: 0 8px 24px rgba(11, 18, 32, 0.12);
+  z-index: 40;
+}
+.k-check {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 24px;
+  border: 1px solid var(--n-200);
+  border-radius: 16px;
+}
+.k-check .pill {
+  min-width: 132px;
+  justify-content: center;
+  min-height: 40px;
+  font-size: 15px;
+}
+.pin-boxes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.pin-boxes span {
+  height: 80px;
+  border-radius: 14px;
+  border: 1px solid var(--n-200);
+  background: var(--n-0);
+}
+.pin-boxes span.filled {
+  background: var(--n-900);
+  border-color: var(--n-900);
+}
+.hold-btn {
+  position: relative;
+  overflow: hidden;
+}
+.hold-btn .fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--b-700);
+  transition: width 0.05s linear;
+}
+.hold-btn .label {
+  position: relative;
+}
+@media (max-width: 1100px) {
+  .k-main {
+    grid-template-columns: 1fr;
+  }
+  .k-vehicle {
+    grid-template-columns: 1fr;
+  }
+}

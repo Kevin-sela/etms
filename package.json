@@ -1,0 +1,32 @@
+{
+  "name": "etms",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Electronic Toll Booth Management System (CS456) — monorepo",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-web.mjs",
+    "dev:api": "pnpm --filter @etms/api dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test && pnpm test:hooks",
+    "test:hooks": "node .claude/hooks/hooks.test.mjs",
+    "lint": "prettier --check \"**/*.{ts,tsx,mjs,json,md}\" --ignore-path .gitignore",
+    "format": "prettier --write \"**/*.{ts,tsx,mjs,json,md}\" --ignore-path .gitignore"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "@react-navigation/core": "~7.3.1",
+      "@react-navigation/native": "~7.0.14",
+      "@react-navigation/bottom-tabs": "~7.2.0",
+      "@react-navigation/native-stack": "~7.2.0"
+    }
+  }
+}

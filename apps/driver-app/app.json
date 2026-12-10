@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "E-TMS",
+    "slug": "etms-driver",
+    "scheme": "etms",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"],
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
