@@ -4,6 +4,8 @@ Digital toll collection for a Ghanaian toll plaza: RFID/ANPR vehicle identificat
 
 CS456 Advanced Systems Analysis and Design · Kelvin Selassie Ofori · 2026/2027 Semester 1
 
+**Live demo (mock data):** [Admin console](https://etms-admin.vercel.app) · [Lane kiosk](https://etms-kiosk.vercel.app). Admin sign-in uses the demo credentials shown on the sign-in screen.
+
 ## Screenshots
 
 **Admin console**: live lane monitor, exceptions queue, scheduled tariffs.
