@@ -8,7 +8,8 @@ import { Link } from 'react-router-dom';
 import { formatMoney } from '@etms/shared';
 import { Dot, KpiCard, LiveFeed, StatusPill, cx, useToast } from '@etms/web-ui';
 import { PageHeader } from '../layout/Shell.tsx';
-import { alerts as initialAlerts, laneCameras, lanes, liveKpis } from '../mocks.ts';
+import { alerts as initialAlerts, laneCameras, lanes as seedLanes, liveKpis } from '../mocks.ts';
+import { useAgo, usePlazaSim } from '../live/usePlazaSim.ts';
 
 export function LaneMonitor() {
   const [selectedId, setSelectedId] = useState('L4');
@@ -17,7 +18,7 @@ export function LaneMonitor() {
   const alertSequence = useRef(0);
   useEffect(() => {
     const timer = window.setInterval(() => {
-      const monitored = lanes.filter((lane) => lane.status === 'fault' || lane.status === 'warning');
+      const monitored = seedLanes.filter((lane) => lane.status === 'fault' || lane.status === 'warning');
       if (!monitored.length) return;
       const lane = monitored[alertSequence.current % monitored.length]!;
       const sequence = ++alertSequence.current;
@@ -37,6 +38,8 @@ export function LaneMonitor() {
     }, 15_000);
     return () => window.clearInterval(timer);
   }, []);
+  const { lanes, kpis, updatedAt } = usePlazaSim();
+  const ago = useAgo(updatedAt);
   const selected = lanes.find((l) => l.id === selectedId) ?? lanes[0]!;
   const counts = {
     ok: lanes.filter((l) => l.status === 'ok').length,
@@ -52,7 +55,7 @@ export function LaneMonitor() {
         actions={
           <>
             <span className="live" role="status">
-              <Dot status="ok" /> Live · updated 2 s ago
+              <span className="live-dot" aria-hidden="true" /> Live · updated {ago}
             </span>
             <button type="button" className="btn">
               Export shift log
@@ -62,22 +65,29 @@ export function LaneMonitor() {
       />
 
       <div className="grid-kpi">
-        <KpiCard label="Traffic now" value={liveKpis.traffic.value} delta={liveKpis.traffic.delta} spark={liveKpis.traffic.spark} />
+        <KpiCard label="Traffic now" value={`${kpis.trafficPerHour.toLocaleString('en-GB')} /h`} delta={liveKpis.traffic.delta} spark={kpis.sparks.traffic} />
         <KpiCard
           label="Revenue today"
-          value={formatMoney(liveKpis.revenue.valuePesewas).replace('.00', '')}
+          value={formatMoney(kpis.revenuePesewas - (kpis.revenuePesewas % 100)).replace('.00', '')}
           delta={liveKpis.revenue.delta}
-          spark={liveKpis.revenue.spark}
+          spark={kpis.sparks.revenue}
         />
         <KpiCard
           label="Open exceptions"
-          value={liveKpis.exceptions.value}
+          value={String(kpis.exceptions)}
           delta={liveKpis.exceptions.delta}
           deltaTone="warning"
-          spark={liveKpis.exceptions.spark}
+          spark={kpis.sparks.exceptions}
           sparkTone="warning"
         />
-        <KpiCard label="p95 tag → gate" value={liveKpis.p95.value} delta={liveKpis.p95.delta} deltaTone="muted" spark={liveKpis.p95.spark} sparkTone="muted" />
+        <KpiCard
+          label="p95 tag → gate"
+          value={`${kpis.p95} ms`}
+          delta={liveKpis.p95.delta}
+          deltaTone={kpis.p95 > 350 ? 'warning' : 'muted'}
+          spark={kpis.sparks.p95}
+          sparkTone="muted"
+        />
       </div>
 
       <div className="split">
@@ -115,11 +125,23 @@ export function LaneMonitor() {
                   style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', gap: 8, alignItems: 'center' }}
                   aria-hidden="true"
                 >
-                  {Array.from({ length: Math.min(l.queue, 3) }, (_, i) => (
-                    <span key={i} className="car" />
-                  ))}
+                  {l.cars.length > 4 && <span className="lane__more">+{l.cars.length - 4}</span>}
+                  {l.cars
+                    .slice(0, 4)
+                    .reverse()
+                    .map((car) => (
+                      <span key={car.id} className={`car car--c${car.cls}`} />
+                    ))}
                 </span>
-                <span className="bar" style={{ background: `var(--${l.status === 'warning' ? 'warn' : l.status}-solid)` }} aria-hidden="true" />
+                <span
+                  key={`bar-${l.passes}`}
+                  className={cx('bar', l.passes > 0 && 'bar--pass')}
+                  style={{ background: `var(--${l.status === 'warning' ? 'warn' : l.status}-solid)` }}
+                  aria-hidden="true"
+                />
+                <span className="lane__count num" aria-hidden="true">
+                  {l.status === 'closed' ? '—' : `${l.queue} in queue`}
+                </span>
                 <StatusPill status={l.status} className="pill--plain">
                   {l.word}
                 </StatusPill>
