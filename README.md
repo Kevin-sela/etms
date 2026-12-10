@@ -4,6 +4,26 @@ Digital toll collection for a Ghanaian toll plaza: RFID/ANPR vehicle identificat
 
 CS456 Advanced Systems Analysis and Design · Kelvin Selassie Ofori · 2026/2027 Semester 1
 
+## Screenshots
+
+**Admin console**: live lane monitor, exceptions queue, scheduled tariffs.
+
+![Lane monitor](docs/screenshots/admin-lane-monitor.png)
+![Exceptions and violations](docs/screenshots/admin-exceptions.png)
+![Tariffs](docs/screenshots/admin-tariffs.png)
+
+**Lane kiosk**: assisted payment in three steps, and the fail-safe gate override (reason, lane-clear check and a 2-second hold).
+
+![Lane kiosk](docs/screenshots/kiosk-lane.png)
+![Gate override](docs/screenshots/kiosk-gate-override.png)
+
+**Driver app** (Expo / React Native): phone sign-in, prepaid balance, paying a toll notice without an account.
+
+![Driver app: sign in, home, toll notice](docs/screenshots/driver-app-a.png)
+![Driver app: crossings, top-up, account](docs/screenshots/driver-app-b.png)
+
+All screens run on mock data today (see `docs/SCREENS.md`). Photo credits: `designs/IMAGE-CREDITS.md`.
+
 | Deliverable                      | What it holds                                                                                                                | Where it lives in this repo                                                  |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | Part 1 – Analysis                | Actors A1–A8, FR-ETMS-01…18, NFR-ETMS-01…08, UC-01…18, activity diagrams, wireframes WF-01…09, heuristic evaluation HE-01…20 | `docs/TRACEABILITY.md`, `docs/DESIGN.md`                                     |
