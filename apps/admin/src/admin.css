@@ -794,3 +794,208 @@
 .a-main > .fade-in > * {
   flex-shrink: 0;
 }
+
+/* Mobile admin: keep navigation one tap away and give the data the full viewport. */
+.a-mobilebar,
+.a-nav-backdrop {
+  display: none;
+}
+@media (max-width: 900px) {
+  .a-shell {
+    display: block;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    overflow: visible;
+  }
+  .a-mobilebar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+    padding: 8px 16px;
+    background: var(--n-0);
+    border-bottom: 1px solid var(--n-200);
+    box-shadow: var(--shadow-card);
+  }
+  .a-mobilebar > strong {
+    color: var(--n-900);
+    font-family: var(--font-display);
+    font-size: 18px;
+  }
+  .a-mobilebar > span {
+    margin-left: auto;
+    color: var(--n-500);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .a-mobilebar__menu {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: -6px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--n-700);
+    cursor: pointer;
+  }
+  .a-mobilebar__menu:hover,
+  .a-mobilebar__menu:focus-visible {
+    background: var(--b-50);
+    color: var(--b-700);
+  }
+  .a-side {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 60;
+    width: min(320px, calc(100vw - 48px));
+    height: 100vh;
+    height: 100dvh;
+    padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+    gap: 18px;
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition:
+      transform 0.24s ease,
+      visibility 0s linear 0.24s;
+    box-shadow: var(--shadow-raised);
+  }
+  .a-shell--menu-open .a-side {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.24s ease;
+  }
+  .a-side__toggle {
+    display: none;
+  }
+  .a-nav-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgba(11, 18, 32, 0.42);
+    cursor: pointer;
+  }
+  .a-shell--collapsed .a-side {
+    align-items: stretch;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  .a-shell--collapsed .a-brand {
+    width: auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+  .a-shell--collapsed .a-brand__text,
+  .a-shell--collapsed .a-search__text,
+  .a-shell--collapsed .a-search kbd,
+  .a-shell--collapsed .a-nav h2,
+  .a-shell--collapsed .a-plaza,
+  .a-shell--collapsed .a-user__text,
+  .a-shell--collapsed .a-nav a > span:not(.badge),
+  .a-shell--collapsed .a-nav .badge,
+  .a-shell--collapsed .a-user .btn {
+    display: initial;
+  }
+  .a-shell--collapsed .a-search {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0 14px;
+  }
+  .a-shell--collapsed .a-nav a {
+    justify-content: flex-start;
+    padding: 0 14px;
+  }
+  .a-shell--collapsed .a-user {
+    width: auto;
+    justify-content: flex-start;
+    padding: 0 6px;
+  }
+  .a-main {
+    height: auto;
+    min-height: calc(100dvh - 60px);
+    overflow: visible;
+    padding: 20px 18px max(36px, env(safe-area-inset-bottom));
+    gap: 22px;
+  }
+  .a-pagehead {
+    align-items: flex-start;
+  }
+  .a-pagehead h1 {
+    font-size: clamp(28px, 6vw, 36px);
+  }
+  .a-actions {
+    width: 100%;
+    gap: 8px;
+  }
+  .a-actions > .btn,
+  .a-actions > a.btn {
+    min-height: 48px;
+  }
+  .grid-kpi {
+    gap: 12px;
+  }
+  .split {
+    min-width: 0;
+  }
+  .table-wrap {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+@media (max-width: 600px) {
+  .a-main {
+    padding: 16px 14px max(32px, env(safe-area-inset-bottom));
+    gap: 18px;
+  }
+  .a-pagehead {
+    gap: 12px;
+  }
+  .a-pagehead h1 {
+    font-size: 28px;
+  }
+  .a-pagehead > div:first-child {
+    min-width: 0;
+    width: 100%;
+  }
+  .a-crumb {
+    font-size: 14px;
+  }
+  .a-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .a-actions > .btn,
+  .a-actions > a.btn {
+    justify-content: center;
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+  .grid-kpi {
+    gap: 10px;
+  }
+  .lanes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .a-report-filter,
+  .a-filter-select {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a-side {
+    transition: none;
+  }
+}

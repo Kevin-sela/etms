@@ -1,9 +1,11 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Menu } from 'lucide-react';
 import {
   Dialog,
   ErrorBoundary,
   LoadingRegion,
+  Logo,
   OfflineBanner,
   SearchIcon,
   Skeleton,
@@ -19,7 +21,26 @@ import { exceptions, lanes } from '../mocks.ts';
 export function Shell() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const mobileMenuButton = useRef<HTMLButtonElement>(null);
   const location = useLocation();
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    document.querySelector<HTMLAnchorElement>('#admin-navigation a')?.focus();
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileNavOpen(false);
+        mobileMenuButton.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onEscape);
+    return () => document.removeEventListener('keydown', onEscape);
+  }, [mobileNavOpen]);
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    setMobileNavOpen(false);
+    mobileMenuButton.current?.focus();
+  }, [location.pathname]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -31,8 +52,25 @@ export function Shell() {
     return () => document.removeEventListener('keydown', onKey);
   }, []);
   return (
-    <div className={`a-shell${sidebarCollapsed ? ' a-shell--collapsed' : ''}`}>
-      <Sidebar onSearch={() => setSearchOpen(true)} collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((value) => !value)} />
+    <div className={`a-shell${sidebarCollapsed ? ' a-shell--collapsed' : ''}${mobileNavOpen ? ' a-shell--menu-open' : ''}`}>
+      <header className="a-mobilebar">
+        <button
+          type="button"
+          ref={mobileMenuButton}
+          className="a-mobilebar__menu"
+          aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileNavOpen}
+          aria-controls="admin-navigation"
+          onClick={() => setMobileNavOpen((open) => !open)}
+        >
+          <Menu size={22} />
+        </button>
+        <Logo size={36} />
+        <strong>E-TMS</strong>
+        <span>Admin</span>
+      </header>
+      {mobileNavOpen && <button className="a-nav-backdrop" type="button" aria-label="Close navigation menu" onClick={() => setMobileNavOpen(false)} />}
+      <Sidebar id="admin-navigation" onSearch={() => setSearchOpen(true)} collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((value) => !value)} />
       <main className="a-main" id="main">
         <OfflineBanner lastUpdated="10:44" />
         <ErrorBoundary resetKey={location.pathname}>

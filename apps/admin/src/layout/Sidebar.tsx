@@ -46,9 +46,9 @@ const SECTIONS: Array<{ title: string; items: NavItem[] }> = [
   }
 ];
 
-export function Sidebar({ onSearch, collapsed, onToggle }: { onSearch: () => void; collapsed: boolean; onToggle: () => void }) {
+export function Sidebar({ id, onSearch, collapsed, onToggle }: { id?: string; onSearch: () => void; collapsed: boolean; onToggle: () => void }) {
   return (
-    <aside className={`a-side${collapsed ? ' a-side--collapsed' : ''}`} aria-label="Admin navigation">
+    <aside id={id} className={`a-side${collapsed ? ' a-side--collapsed' : ''}`} aria-label="Admin navigation">
       <div className="a-brand">
         <Logo size={52} />
         <div className="a-brand__text">
