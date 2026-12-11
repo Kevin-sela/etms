@@ -37,6 +37,17 @@ export {
   CircleCheck as ResolvedIcon,
   Send as SendIcon,
   UserPlus as InviteIcon,
-  Lock as LockIcon
+  Lock as LockIcon,
+  // Driver web app navigation and actions
+  House as HomeIcon,
+  ArrowLeftRight as CrossingsIcon,
+  ReceiptText as ReceiptIcon,
+  Wallet as WalletIcon,
+  CircleUserRound as AccountIcon,
+  Smartphone as MobileMoneyIcon,
+  CreditCard as CardIcon,
+  Share2 as ShareIcon,
+  Car as CarIcon,
+  Tag as TagIcon
 } from 'lucide-react';
 export type { LucideIcon as IconComponent } from 'lucide-react';

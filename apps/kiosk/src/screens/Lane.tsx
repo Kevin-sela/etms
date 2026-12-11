@@ -72,12 +72,12 @@ export function Lane({ initialDialog = null }: { initialDialog?: Dialog }) {
         <div className="k-left">
           <section className="card k-vehicle" aria-label="Current vehicle">
             <AnprSnapshot src={currentVehicle.photo} plate={currentVehicle.plate ?? undefined} caption={`ANPR · ${currentVehicle.capturedAt}`} height={300} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+            <div className="k-vehicle__info">
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
                 <Plate number={currentVehicle.plate ?? '—'} size={40} prefix />
                 {currentVehicle.confidence !== null && <StatusPill status="ok">Read {currentVehicle.confidence}%</StatusPill>}
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+              <div className="k-class">
                 <div>
                   <p className="muted">Vehicle class</p>
                   <p style={{ fontSize: 22, fontWeight: 700, color: 'var(--n-900)' }}>{classLabel}</p>
@@ -95,8 +95,8 @@ export function Lane({ initialDialog = null }: { initialDialog?: Dialog }) {
             </div>
           </section>
 
-          <section className="card" aria-labelledby="next-title" style={{ padding: 20, display: 'grid', gap: 14 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+          <section className="card k-next-card" aria-labelledby="next-title" style={{ padding: 20, display: 'grid', gap: 14 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
               <h2 id="next-title" style={{ fontSize: 18, fontWeight: 600 }}>
                 Up next
               </h2>
@@ -220,7 +220,7 @@ export function Lane({ initialDialog = null }: { initialDialog?: Dialog }) {
             )}
           </div>
 
-          <div style={{ display: 'grid', gap: 12, marginTop: 'auto' }}>
+          <div className="k-confirm">
             <span className="eyebrow">3 · Confirm</span>
             <button type="button" className="btn btn--primary btn--xl btn--block" disabled={!enough} onClick={confirm}>
               Confirm payment and open gate

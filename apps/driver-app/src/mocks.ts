@@ -22,8 +22,8 @@ export interface Vehicle {
   cls: VehicleClass;
   tag: string | null;
   active: boolean;
-  /** Placeholder photo (the driver can add their own later). */
-  photo: number;
+  /** Placeholder photo URL (the driver can add their own later). */
+  photo: string;
 }
 /** GET /me/account (vehicles) */
 export const vehicles: Vehicle[] = [
@@ -33,9 +33,9 @@ export const vehicles: Vehicle[] = [
     cls: 'CLASS_1',
     tag: '0042 7781 5531',
     active: true,
-    photo: require('../assets/images/white-car-back.jpg') as number
+    photo: '/images/white-car-back.jpg'
   },
-  { plate: 'GT 3108-24', model: 'Nissan Urvan', cls: 'CLASS_2', tag: null, active: false, photo: require('../assets/images/van-road.jpg') as number }
+  { plate: 'GT 3108-24', model: 'Nissan Urvan', cls: 'CLASS_2', tag: null, active: false, photo: '/images/van-road.jpg' }
 ];
 
 export type ActivityKind = 'TOLL' | 'TOPUP' | 'DISPUTE';
@@ -79,8 +79,8 @@ export function receipt(id: string) {
 /** Top-up presets and methods — POST /me/topups (Idempotency-Key = topUpId) */
 export const topUpPresets = [2000, 5000, 10000, 20000];
 export const payMethods = [
-  { id: 'MOMO', label: 'MTN MoMo · 4521', icon: 'smartphone' as const },
-  { id: 'CARD', label: 'Visa · 0193', icon: 'credit-card' as const }
+  { id: 'MOMO', label: 'MTN MoMo · 4521', kind: 'MOMO' as const },
+  { id: 'CARD', label: 'Visa · 0193', kind: 'CARD' as const }
 ];
 
 /** A-06 — GET /notices/:caseId (public, case number + plate; endpoint to propose) */
@@ -101,3 +101,6 @@ export const plazaStatus = {
   name: 'Accra–Tema Plaza',
   summary: '7 of 8 lanes open · Lane 8 closed for maintenance · tolls from GH₵ 3.00'
 };
+
+/** Sign-up stepper labels (A-03 → WF-01 → WF-01b). */
+export const SIGN_UP_STEPS = ['Account', 'Vehicle & tag', 'Review'];

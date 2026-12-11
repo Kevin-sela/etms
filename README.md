@@ -4,7 +4,7 @@ Digital toll collection for a Ghanaian toll plaza: RFID/ANPR vehicle identificat
 
 CS456 Advanced Systems Analysis and Design · Kelvin Selassie Ofori · 2026/2027 Semester 1
 
-**Live demo (mock data):** [Admin console](https://etms-admin.vercel.app) · [Lane kiosk](https://etms-kiosk.vercel.app). Admin sign-in uses the demo credentials shown on the sign-in screen.
+**Live demo (mock data):** [Admin console](https://etms-admin.vercel.app) · [Lane kiosk](https://etms-kiosk.vercel.app) · [Driver web app](https://etms-driver.vercel.app). Admin sign-in uses the demo credentials shown on the sign-in screen.
 
 ## Screenshots
 
@@ -19,7 +19,7 @@ CS456 Advanced Systems Analysis and Design · Kelvin Selassie Ofori · 2026/2027
 ![Lane kiosk](docs/screenshots/kiosk-lane.png)
 ![Gate override](docs/screenshots/kiosk-gate-override.png)
 
-**Driver app** (Expo / React Native): phone sign-in, prepaid balance, paying a toll notice without an account.
+**Driver web app** (React + Vite, responsive: sidebar on desktop, bottom tabs on phones): phone sign-in, prepaid balance, top-up, receipts, paying a toll notice without an account. Screenshots below are from the earlier Expo version:
 
 ![Driver app: sign in, home, toll notice](docs/screenshots/driver-app-a.png)
 ![Driver app: crossings, top-up, account](docs/screenshots/driver-app-b.png)
@@ -56,7 +56,7 @@ etms/
 │   ├── ACCESS.md              Roles, permissions (RBAC) and authentication
 │   └── TRACEABILITY.md        FR/NFR → UC → WF → component → table → test
 ├── apps/
-│   ├── driver-app/            A1 Driver mobile app (Expo / React Native)
+│   ├── driver-app/            A1 Driver web app (React + Vite, responsive)
 │   ├── kiosk/                 A3 Toll attendant lane kiosk (React + Vite)
 │   └── admin/                 A4 System administrator console (React + Vite)
 ├── services/
@@ -96,7 +96,7 @@ Run the screens without the API:
 ```bash
 pnpm --filter @etms/kiosk dev        # http://localhost:5173  (/, /lane, /lane/exception, /lane/override)
 pnpm --filter @etms/admin dev        # http://localhost:5174  (/sign-in, /lanes, /exceptions, /reports, /accounts, /audit)
-pnpm --filter @etms/driver-app dev   # Expo; press w for web
+pnpm --filter @etms/driver-app dev   # http://localhost:5175
 ```
 
 UI designs: `designs/v2/*.png` (exported from the "E-TMS UI Screens" canvas, page V2). Index: `designs/README.md`. Screen spec: `docs/SCREENS.md`. Frontend how-to: `docs/FRONTEND.md`.

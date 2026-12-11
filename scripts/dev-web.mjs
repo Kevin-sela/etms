@@ -6,11 +6,12 @@ import { createServer } from 'vite';
 const workspaceRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const apps = [
   { name: 'Kiosk', directory: 'apps/kiosk', port: 5173 },
-  { name: 'Admin', directory: 'apps/admin', port: 5174 }
+  { name: 'Admin', directory: 'apps/admin', port: 5174 },
+  { name: 'Driver', directory: 'apps/driver-app', port: 5175 }
 ];
 const requestedApp = process.argv[2]?.toLowerCase();
 const selectedApps = requestedApp ? apps.filter((app) => app.name.toLowerCase() === requestedApp) : apps;
-if (requestedApp && selectedApps.length === 0) throw new Error(`Unknown web app: ${requestedApp}. Use kiosk or admin.`);
+if (requestedApp && selectedApps.length === 0) throw new Error(`Unknown web app: ${requestedApp}. Use kiosk, admin or driver.`);
 const servers = [];
 
 try {

@@ -36,6 +36,6 @@ You are the **screen-builder** for E-TMS. You build UI that matches `designs/` e
 ## Finish with
 
 1. `pnpm --filter <app> typecheck` for every app you touched, `pnpm --filter @etms/shared test`, `pnpm lint`.
-2. Look at the screen running (kiosk/admin via `pnpm --filter <app> dev`; driver via `expo start --web`) next to the PNG; fix differences.
+2. Look at the screen running (kiosk/admin via `pnpm --filter <app> dev`; driver via `pnpm --filter @etms/driver-app dev`; check 360 px, 768 px and 1440 px) next to the PNG; fix differences.
 3. Update the SCREENS.md row and `docs/TRACEABILITY.md` status; one `MEMORY.md` log line if you decided something.
 4. Summary: files changed, what matches/differs from the PNG, endpoints still missing, commands run + results.

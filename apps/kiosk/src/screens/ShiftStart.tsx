@@ -31,18 +31,10 @@ export function ShiftStart() {
 
   return (
     <>
-      <KioskHeader
-        title="Start shift"
-        subtitle={`Lane ${laneStatus.laneNumber} kiosk`}
-        right={
-          <span className="display" style={{ fontSize: 30, color: '#fff' }}>
-            {clock}
-          </span>
-        }
-      />
-      <main className="k-main" style={{ gridTemplateColumns: 'minmax(0,1.6fr) minmax(360px,1fr)' }}>
-        <section className="card card--pad" aria-labelledby="checks-title" style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: 36 }}>
-          <h2 id="checks-title" style={{ fontSize: 28, fontWeight: 600 }}>
+      <KioskHeader title="Start shift" subtitle={`Lane ${laneStatus.laneNumber} kiosk`} right={<span className="display k-clock">{clock}</span>} />
+      <main className="k-main k-main--shift">
+        <section className="card k-panel" aria-labelledby="checks-title">
+          <h2 id="checks-title" className="k-panel__title">
             Lane checks
           </h2>
           <p className="muted" style={{ fontSize: 17 }}>
@@ -63,22 +55,17 @@ export function ShiftStart() {
               </li>
             ))}
           </ul>
-          <div
-            className="callout callout--soft"
-            style={{ marginTop: 'auto', justifyContent: 'space-between', alignItems: 'center', padding: '20px 24px', fontSize: 17 }}
-          >
+          <div className="callout callout--soft k-float">
             <span>Opening cash float</span>
-            <strong className="display num" style={{ fontSize: 30, color: 'var(--n-900)' }}>
-              {formatMoney(openingFloat)}
-            </strong>
+            <strong className="display num">{formatMoney(openingFloat)}</strong>
           </div>
         </section>
 
-        <section className="card card--pad" aria-labelledby="badge-title" style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: 36 }}>
-          <h2 id="badge-title" style={{ fontSize: 28, fontWeight: 600 }}>
+        <section className="card k-panel" aria-labelledby="badge-title">
+          <h2 id="badge-title" className="k-panel__title">
             Badge sign in
           </h2>
-          <div className="card" style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '18px 20px' }}>
+          <div className="card k-badge">
             <span
               aria-hidden="true"
               style={{

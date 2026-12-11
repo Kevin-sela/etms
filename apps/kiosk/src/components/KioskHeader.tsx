@@ -10,7 +10,7 @@ export function KioskHeader({ title, subtitle, children, right }: { title: strin
         {title} <span>· {subtitle}</span>
       </h1>
       {children && (
-        <div role="status" aria-label="Lane status" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+        <div role="status" aria-label="Lane status" className="k-status">
           {children}
         </div>
       )}

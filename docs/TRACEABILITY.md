@@ -37,6 +37,6 @@ Extends Part 1 Table 8.1 and Part 2 §7. Status: **UI built (mock)** (screen + d
 |---|---|---|
 | Kiosk | A-08, WF-04, WF-05, WF-06 | UI built (mock) |
 | Admin | A-07, Overview, WF-07, WF-07a, A-09, WF-08, WF-09, Driver accounts, A-10, A-11 | UI built (mock) |
-| Driver | A-01, A-02, A-03, WF-01, WF-01b, WF-02, WF-02a, WF-02b, WF-03, A-04, A-05, A-06 | UI built (mock) |
+| Driver | A-01, A-02, A-03, WF-01, WF-01b, WF-02, WF-02a, WF-02b, WF-03, A-04, A-05, A-06 | UI built (mock) · responsive web (React + Vite) |
 
 No screen calls the API yet; each file names its endpoints in a `TODO(api)` header.

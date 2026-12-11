@@ -82,25 +82,54 @@ Old paths `/tariffs` and `/staff` redirect to the tab routes.
 
 ---
 
-## Driver app — `apps/driver-app` (A1 Driver, A2 unregistered · Expo Router · React Native)
+## Driver app — `apps/driver-app` (A1 Driver, A2 unregistered · React + Vite web, responsive)
 
-Phone portrait, 390 pt reference width. File-based routes under `app/`. Shared UI in `src/ui/`, mock data in `src/mocks.ts`.
+Responsive web app with the admin console's design system (tokens, Space Grotesk + Inter, white cards on the `#EDF0F5` canvas). Desktop (> 900 px): white sidebar (Home, Crossings, Top up, Receipts, Account) with the balance card and user row. ≤ 900 px: sticky top bar (logo, balance pill → top-up, notifications) and a bottom tab bar. ≤ 600 px: phone spacing, single column. Routes in `src/App.tsx`, pages in `src/pages/`, mock data in `src/mocks.ts`.
 
-| ID     | Screen                         | Route                  | File                                                    | Design                                                    | UC / FR               |
-| ------ | ------------------------------ | ---------------------- | ------------------------------------------------------- | --------------------------------------------------------- | --------------------- |
-| A-01   | Driver sign in (phone)         | `/sign-in`             | `app/sign-in/index.tsx`                                 | v2 `Driver sign in.png`                                   | ACCESS                |
-| A-02   | Verify phone code              | `/sign-in/code?phone=` | `app/sign-in/code.tsx`                                  | v2 `Verify phone code.png`                                | ACCESS                |
-| A-03   | Create account · step 1        | `/sign-up`             | `app/sign-up/index.tsx`                                 | v2 `Create account · step 1.png`                          | UC-01, UC-15          |
-| WF-01  | Vehicle & tag · step 2         | `/sign-up/vehicle`     | `app/sign-up/vehicle.tsx`                               | V1                                                        | UC-01 · FR-01 · HE-13 |
-| WF-01b | Review · step 3                | `/sign-up/review`      | `app/sign-up/review.tsx`                                | V1                                                        | UC-01                 |
-| WF-02  | Home (balance)                 | `/` (tab)              | `app/(tabs)/index.tsx`                                  | V1                                                        | UC-02, UC-15          |
-| A-04   | Crossings                      | `/crossings` (tab)     | `app/(tabs)/crossings.tsx` → `src/ui/CrossingsList.tsx` | v2 `Crossings & receipts history.png`                     | UC-03, UC-10          |
-| —      | Receipts tab                   | `/receipts` (tab)      | `app/(tabs)/receipts.tsx`                               | — (A-04 filtered to tolls)                                | UC-10                 |
-| A-05   | Account                        | `/account` (tab)       | `app/(tabs)/account.tsx`                                | v2 `Account, vehicles, notifications (UC-15 opt-out).png` | UC-15                 |
-| WF-02a | Top-up · set amount            | `/top-up`              | `app/top-up/index.tsx`                                  | V1                                                        | UC-02 · FR-02         |
-| WF-02b | Top-up successful              | `/top-up/done?amount=` | `app/top-up/done.tsx`                                   | V1                                                        | UC-02                 |
-| WF-03  | Digital receipt                | `/receipts/:id`        | `app/receipts/[id].tsx`                                 | V1                                                        | UC-10 · FR-10         |
-| A-06   | Pay a toll notice (no account) | `/notice/:caseId`      | `app/notice/[caseId].tsx`                               | v2 `Pay a toll notice · A2 unregistered.png`              | UC-12                 |
+| ID     | Screen                         | Route                  | File                                     | Design                                                    | UC / FR               |
+| ------ | ------------------------------ | ---------------------- | ---------------------------------------- | --------------------------------------------------------- | --------------------- |
+| A-01   | Driver sign in (phone)         | `/sign-in`             | `src/pages/SignIn.tsx`                   | v2 `Driver sign in.png`                                   | ACCESS                |
+| A-02   | Verify phone code              | `/sign-in/code?phone=` | `src/pages/VerifyCode.tsx`               | v2 `Verify phone code.png`                                | ACCESS                |
+| A-03   | Create account · step 1        | `/sign-up`             | `src/pages/SignUp.tsx` (`SignUpAccount`) | v2 `Create account · step 1.png`                          | UC-01, UC-15          |
+| WF-01  | Vehicle & tag · step 2         | `/sign-up/vehicle`     | `src/pages/SignUp.tsx` (`SignUpVehicle`) | V1                                                        | UC-01 · FR-01 · HE-13 |
+| WF-01b | Review · step 3                | `/sign-up/review`      | `src/pages/SignUp.tsx` (`SignUpReview`)  | V1                                                        | UC-01                 |
+| WF-02  | Home (balance)                 | `/`                    | `src/pages/Home.tsx`                     | V1                                                        | UC-02, UC-15          |
+| A-04   | Crossings                      | `/crossings`           | `src/pages/Crossings.tsx`                | v2 `Crossings & receipts history.png`                     | UC-03, UC-10          |
+| —      | Receipts                       | `/receipts`            | `src/pages/Crossings.tsx` (tolls)        | — (A-04 filtered to tolls)                                | UC-10                 |
+| A-05   | Account                        | `/account`             | `src/pages/Account.tsx`                  | v2 `Account, vehicles, notifications (UC-15 opt-out).png` | UC-15                 |
+| WF-02a | Top-up · set amount            | `/top-up`              | `src/pages/TopUp.tsx`                    | V1                                                        | UC-02 · FR-02         |
+| WF-02b | Top-up successful              | `/top-up/done?amount=` | `src/pages/TopUpDone.tsx`                | V1                                                        | UC-02                 |
+| WF-03  | Digital receipt                | `/receipts/:id`        | `src/pages/Receipt.tsx`                  | V1                                                        | UC-10 · FR-10         |
+| A-06   | Pay a toll notice (no account) | `/notice/:caseId`      | `src/pages/Notice.tsx`                   | v2 `Pay a toll notice · A2 unregistered.png`              | UC-12                 |
+
+### Per-screen notes
+
+- **Auth frame (A-01…WF-01b):** photo panel (`public/images/toll-booth-lanes.jpg`) + form, like admin A-07; on phones the photo becomes a short banner above the form.
+- **A-01:** `+233` prefix + phone input (auto-grouped `24 123 4521`); "Send code" disabled until 9 digits; "Pay a toll notice without an account"; "Create an account".
+- **A-02:** masked number, "Change number", 6 digit boxes (auto-advance, paste, `one-time-code`), "n digits to go", resend countdown, "Use demo code" (482193). Add with API: tries left, expired, locked.
+- **A-03 / WF-01 / WF-01b:** 3-step stepper (number + label + blue bar), draft kept in `src/signup.tsx`. WF-01: plate format check, class radio list (never typed), 12-digit tag with live availability. WF-01b: summary + "Create account".
+- **WF-02:** greeting, ink balance card with photo + "Top up balance", low-balance warning (< GH₵ 50.00, `role="alert"`), month KPIs, recent activity (4) + "See all", active vehicle card, plaza status card.
+- **A-04:** month select, 3 KPI cards, All / Tolls / Top-ups chips with counts, day-grouped rows (toll, top-up `+` green, disputed `!` orange "In review"). Toll rows open WF-03.
+- **A-05:** profile card with masked phone, vehicle cards with photo + Active/Pending pill, notification switches (UC-15 opt-out), auto top-up switch, payment / help rows, Sign out.
+- **WF-02a:** large amount input (decimal keyboard on phones), presets GH₵ 20/50/100/200, pay-with radio list, CTA labelled with the amount; min GH₵ 5.00, max GH₵ 2,000.00 (assumption — confirm). One `topUpId` per attempt (idempotency); **credit only after gateway confirmation**.
+- **WF-02b:** success tick, amount + method, new balance / reference / date, Back to home / Turn on auto top-up.
+- **WF-03:** ink header with amount + Paid/In review pill, plate, details, receipt number; Download PDF, Share (Web Share API or copy), "Report a problem with this charge".
+- **A-06:** public page: ink photo band "Toll notice EX-…", "Pay by 21 Nov 2026" warning, evidence snapshot (click to enlarge), details + "To pay", Pay with Mobile Money / card (busy state, then paid confirmation), dispute link.
+
+------ | ------------------------------ | ---------------------- | ------------------------------------------------------- | --------------------------------------------------------- | --------------------- |
+| A-01 | Driver sign in (phone) | `/sign-in` | `app/sign-in/index.tsx` | v2 `Driver sign in.png` | ACCESS |
+| A-02 | Verify phone code | `/sign-in/code?phone=` | `app/sign-in/code.tsx` | v2 `Verify phone code.png` | ACCESS |
+| A-03 | Create account · step 1 | `/sign-up` | `app/sign-up/index.tsx` | v2 `Create account · step 1.png` | UC-01, UC-15 |
+| WF-01 | Vehicle & tag · step 2 | `/sign-up/vehicle` | `app/sign-up/vehicle.tsx` | V1 | UC-01 · FR-01 · HE-13 |
+| WF-01b | Review · step 3 | `/sign-up/review` | `app/sign-up/review.tsx` | V1 | UC-01 |
+| WF-02 | Home (balance) | `/` (tab) | `app/(tabs)/index.tsx` | V1 | UC-02, UC-15 |
+| A-04 | Crossings | `/crossings` (tab) | `app/(tabs)/crossings.tsx` → `src/ui/CrossingsList.tsx` | v2 `Crossings & receipts history.png` | UC-03, UC-10 |
+| — | Receipts tab | `/receipts` (tab) | `app/(tabs)/receipts.tsx` | — (A-04 filtered to tolls) | UC-10 |
+| A-05 | Account | `/account` (tab) | `app/(tabs)/account.tsx` | v2 `Account, vehicles, notifications (UC-15 opt-out).png` | UC-15 |
+| WF-02a | Top-up · set amount | `/top-up` | `app/top-up/index.tsx` | V1 | UC-02 · FR-02 |
+| WF-02b | Top-up successful | `/top-up/done?amount=` | `app/top-up/done.tsx` | V1 | UC-02 |
+| WF-03 | Digital receipt | `/receipts/:id` | `app/receipts/[id].tsx` | V1 | UC-10 · FR-10 |
+| A-06 | Pay a toll notice (no account) | `/notice/:caseId` | `app/notice/[caseId].tsx` | v2 `Pay a toll notice · A2 unregistered.png` | UC-12 |
 
 ### Per-screen notes
 
@@ -132,5 +161,5 @@ Phone portrait, 390 pt reference width. File-based routes under `app/`. Shared U
 
 1. Endpoints referenced but not in BACKEND.md: `GET /reports/live`, `GET /search?q=`, `GET /notices/:caseId`, exception "send notice" and "close", staff invite, `PATCH /me/notification-prefs`, lane checks flag. Propose in a PR; don't invent shapes in code.
 2. V1-only screens (WF-01, WF-01b, WF-02, WF-02a, WF-02b, WF-03, WF-05) need their PNGs exported into `designs/` for exact matching.
-3. Fonts: web loads Space Grotesk + Inter from Google Fonts; the driver app uses system fonts until `expo-font` bundles them.
+3. Fonts: all three web apps load Space Grotesk + Inter from Google Fonts.
 4. Top-up limits (GH₵ 5.00 – 2,000.00) are an assumption.

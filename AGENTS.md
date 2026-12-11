@@ -33,7 +33,7 @@ Every PR and commit references the IDs it implements, e.g. `feat(api): manual pa
 - TypeScript strict everywhere. ESM. Node 20.
 - API: Fastify + Zod validation on every request body and query. Errors return `{ error: { code, message } }` with plain-language messages (HE-05: no raw codes shown to users).
 - DB: Prisma migrations only (`pnpm --filter @etms/api prisma:migrate`). Never edit an applied migration. snake_case tables/columns, UUID primary keys.
-- UI: follow `docs/DESIGN.md` tokens (web: CSS variables in `packages/web-ui/src/styles.css`; driver: `apps/driver-app/src/ui/theme.ts`). Screens run on `mocks.ts` until wired — never invent API shapes; mark gaps `TODO(api)`. One primary (blue) action per screen, labelled verb + result. Status never by colour alone: icon + word (OK, FAULT, WARNING, CLOSED). Touch targets ≥ 44 px, kiosk ≥ 56 px.
+- UI: follow `docs/DESIGN.md` tokens (CSS variables in `packages/web-ui/src/styles.css`, used by kiosk, admin and driver). Screens run on `mocks.ts` until wired — never invent API shapes; mark gaps `TODO(api)`. One primary (blue) action per screen, labelled verb + result. Status never by colour alone: icon + word (OK, FAULT, WARNING, CLOSED). Touch targets ≥ 44 px, kiosk ≥ 56 px.
 - Dates: store UTC `timestamptz`; display Africa/Accra as `14 Nov 2026, 07:42`.
 - Tests: Vitest. New business rule → unit test. New endpoint → route test incl. a 403 case.
 

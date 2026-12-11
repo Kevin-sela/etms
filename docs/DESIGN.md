@@ -66,7 +66,7 @@ All text/background pairs above meet WCAG AA (4.5:1). Solids are for dots, bars 
 - Scale (px): 12 · 13.5 · 15 · 17 · 20 · 22/24 · 28 · 40 · 56.
 - Spacing: 4-px base; common steps 6, 8, 10, 12, 14, 16, 18, 20, 24, 32.
 - Surfaces (v2.1): cards = white + 1 px `n-200` border + `shadow-card` (`0 1px 2px / 0 2px 6px rgba(16,24,40,.06)`); selected/raised panels `shadow-raised`; admin sidebar border + `shadow-side`. Shadows always sit **with** a border, never alone.
-- Icons: **lucide-react** on web (curated in `packages/web-ui/src/icons.tsx`), Feather (`@expo/vector-icons`) in the driver app; outline, 20–24 px. Every admin nav item has an icon.
+- Icons: **lucide-react** in every app (curated in `packages/web-ui/src/icons.tsx`); outline, 20–24 px. Every admin nav item has an icon.
 - Nav hover (admin): a blurred blue bar grows left → right under the item like a progress bar (0.7 s, ease-out); the active item keeps the full bar; reduced motion → fade.
 - Imagery: real free photos (`designs/IMAGE-CREDITS.md`) with an ink gradient under any text; no cartoon illustrations of vehicles or plazas.
 - Borders: always `1px solid` (never shadows alone); cards/panels/inputs `n-200`, secondary buttons `#C5CCDA`, row dividers `n-100`. Dashed only for the CLOSED/offline status.

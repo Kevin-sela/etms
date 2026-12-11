@@ -17,6 +17,7 @@ Durable facts, decisions and gotchas. Newest first. Agents append here (one line
 - 2026-12-10 · Physical schema departs from Part 2 dictionary in 9 places (rfid_tags table, gateway_ref varchar, staff_users, top_ups, lane_events, idempotency keys…) — reasons in DATABASE.md §2.
 - 2026-12-10 · UI v2.1 (requested by Kelvin): page canvas #EDF0F5 + card/sidebar shadows for clear separation; lucide icons on every admin nav item; blurred progress-bar underline on nav hover; real free photos (Unsplash, see designs/IMAGE-CREDITS.md) instead of illustrations.
 - 2026-12-10 · Screens live in three apps on mock data (`mocks.ts` per app); shared web UI in `packages/web-ui`; spec per screen in docs/SCREENS.md. Admin "Tariffs & accounts" is one page with tab routes /accounts, /accounts/drivers, /accounts/staff.
+- 2026-12-11 · Driver app moved from Expo/React Native to a responsive React + Vite web app (requested by Kelvin): same tokens, fonts and card/sidebar patterns as admin; bottom tabs ≤ 900 px. Kiosk made phone-responsive (single column ≤ 1100 px: amount due → payment → queue → actions).
 
 ## Gotchas
 
@@ -24,7 +25,8 @@ Durable facts, decisions and gotchas. Newest first. Agents append here (one line
 - Lane events replay after offline mode with the same `event_key`; the toll engine must return the original decision.
 - Gate CLOSE requires a clearance signal — the simulator sends `vehicle_cleared`; do not remove it in tests.
 - Windows: `pnpm install` can fail with EBUSY on @react-navigation — just re-run it. Prisma engines postinstall fails with `--offline`; run a normal install when online.
-- Expo Router: never export helpers from files under `apps/driver-app/app/` (every file is a route) — put them in `src/`.
+- Layout widths that must change at a breakpoint live in CSS classes, not inline `style` (inline beats media queries).
+- Checking phone layouts in Chrome: a maximized window may not resize — render routes in 360 px iframes of the preview build (`vite preview`); the dev server is very slow (unbundled lucide).
 - WF-09 default effective date must be in the future relative to today, or validation fires on load.
 
 ## Open questions

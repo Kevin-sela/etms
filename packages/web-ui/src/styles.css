@@ -1361,10 +1361,51 @@ button {
 }
 /* Large buttons inside cards may wrap their label rather than forcing the card wider than its column. */
 .card .btn--lg,
-.card .btn--xl {
+.card .btn--xl,
+.dialog .btn--lg,
+.dialog .btn--xl {
   white-space: normal;
   text-align: center;
   line-height: 1.25;
   padding-top: 8px;
   padding-bottom: 8px;
+}
+
+/* Dialog content never forces horizontal scrolling: grid children may shrink, long values wrap. */
+.dialog__body > *,
+.dialog__head > div {
+  min-width: 0;
+}
+.dialog {
+  overflow-x: hidden;
+}
+
+/* Phones: dialogs use the full width and smaller headings so the actions stay on screen. */
+@media (max-width: 600px) {
+  .backdrop {
+    padding: 12px;
+    align-items: end;
+  }
+  .dialog {
+    border-radius: 20px;
+    max-height: calc(100dvh - 24px);
+  }
+  .dialog__head {
+    padding: 18px 18px 16px;
+    gap: 12px;
+  }
+  .dialog__head h2 {
+    font-size: 21px !important;
+  }
+  .dialog__body {
+    padding: 18px;
+    gap: 14px;
+  }
+  .btn--xl {
+    min-height: 58px;
+    font-size: 17px;
+  }
+  .choice {
+    padding: 14px 10px;
+  }
 }
